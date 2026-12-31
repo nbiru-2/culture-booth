@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap');
 body {
     margin: 0;
-    background-image: url("assets/bg3.jpg");
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    url("assets/bg3.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -18,11 +20,12 @@ body {
 
 .hero-content {
     text-align: center;
+    animation: fadeIn 1.5s ease-out;
 }
 
 h1 {
     font-family: "Geist Pixel", sans-serif;
-    font-size: 80px;
+    font-size: clamp(36px, 6vw, 80px);
     font-weight: 700;
     color: #FFFFFF;
     text-shadow: 4px 4px #294D39;
@@ -55,4 +58,40 @@ h1 {
 .hero-content button:active {
     transform: translate(3px, 3px);
     box-shadow: 2px 2px #294D39;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.site-header a {
+    font-family: "Geist Pixel", sans-serif;
+    color: white;
+    text-decoration: none;
+    font-size: 30px;
+    text-shadow: 2px 2px #294D39;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.site-header a:hover {
+    color: #D4E5BC;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
